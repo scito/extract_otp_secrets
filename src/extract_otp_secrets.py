@@ -725,7 +725,7 @@ def save_qr_image_file(otp_url: OtpUrl, name: str) -> None:
     qr.add_data(otp_url)
     img = qr.make_image(fill_color='black', back_color='white')
     if verbose: print(f"Saving to {name}")
-    img.save(name)  # type: ignore
+    img.save(name)
 
 
 def print_qr(otp_url: str, out: TextIO | None = None) -> None:
