@@ -6,5 +6,5 @@ numpy>=2.5.2 ; python_version >= "3.15"
 Pillow
 protobuf==7.37.1
 pyzbar
-qrcode
+qrcode>=8.3
 qreader>=3.16,<4.0

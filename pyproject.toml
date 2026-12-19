@@ -46,7 +46,7 @@ dependencies = [
   "Pillow",
   "protobuf==7.37.1",
   "pyzbar",
-  "qrcode",
+  "qrcode>=8.3",
   "qreader>=3.16,<4.0",
 ]
 description = "Extracts one time password (OTP) secrets from QR codes exported by two-factor authentication (2FA) apps such as 'Google Authenticator'"
