@@ -44,9 +44,9 @@ dependencies = [
   "numpy>=2.4 ; python_version >= '3.12' and python_version < '3.15'",
   "numpy>=2.5.2 ; python_version >= '3.15'",
   "Pillow",
-  "protobuf==7.36.2",
+  "protobuf==7.37.1",
   "pyzbar",
-  "qrcode",
+  "qrcode>=8.3",
   "qreader>=3.16,<4.0",
 ]
 description = "Extracts one time password (OTP) secrets from QR codes exported by two-factor authentication (2FA) apps such as 'Google Authenticator'"

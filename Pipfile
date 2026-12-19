@@ -10,9 +10,9 @@ extract-otp-secrets = {path = ".", editable = true}
 colorama = ">=0.4.6"
 opencv-contrib-python = "5.1.0.95"
 pillow = "*"
-protobuf = "==7.36.2"
+protobuf = "7.37.1"
 pyzbar = "*"
-qrcode = "*"
+qrcode = ">=8.3"
 qreader = "<4.0,>=3.16"
 numpy = {version = ">=2.5.2", markers = "python_version >= \"3.15\""}
 
