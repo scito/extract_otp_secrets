@@ -406,36 +406,36 @@ if $build_local; then
             else
                 echo -e "${yellow}No local protoc version found. README.md not updated.${reset}"
             fi
-
-            # Update protobuf version in Pipfile, pyproject.toml, requirements.txt and README.md
-
-            echo -e "\n\nChecking protobuf version..."
-            cmd="PROTOBUF_VERSION=$(getPypiVersion protobuf)"
-            if $interactive ; then askContinueYn "$cmd"; else echo -e "${cyan}$cmd${reset}";fi
-            eval "$cmd"
-            [ -n "$PROTOBUF_VERSION" ] || { echo -e "${red}Cannot get protobuf version from PyPI${reset}" >&2; abort $LINENO; }
-
-            OLD_PROTOBUF_VERSION=$(getRequirementsVersion protobuf)
-            echo -e "\nprotobuf remote version: $PROTOBUF_VERSION\n"
-            echo -e "protobuf local version: $OLD_PROTOBUF_VERSION\n"
-
-            if [[ "$PROTOBUF_VERSION" != *".$PROTOBUF_VERSION" ]]; then
-                echo -e "${yellow}protobuf $PROTOBUF_VERSION on PyPI does not match protoc $PROTOBUF_VERSION. Pipfile, pyproject.toml and requirements.txt not updated.${reset}"
-            elif [ -z "$OLD_PROTOBUF_VERSION" ]; then
-                echo -e "${yellow}No protobuf version found in requirements.txt. Pipfile, pyproject.toml and requirements.txt not updated.${reset}"
-            elif [ "$OLD_PROTOBUF_VERSION" != "$PROTOBUF_VERSION" ]; then
-                echo "Upgrade protobuf from $OLD_PROTOBUF_VERSION to $PROTOBUF_VERSION"
-
-                updatePackageVersion protobuf "$PROTOBUF_VERSION"
-
-                cmd="perl -i -pe 's%(badge/protobuf-)[\d.]+%\${1}$PROTOBUF_VERSION%g' README.md"
-                if $interactive ; then askContinueYn "$cmd"; else echo -e "${cyan}$cmd${reset}";fi
-                eval "$cmd"
-            else
-                echo -e "\nprotobuf version has not changed."
-            fi
         else
             echo -e "\nVersion has not changed. Quit"
+        fi
+
+        # Update protobuf version in Pipfile, pyproject.toml, requirements.txt and README.md
+
+        echo -e "\n\nChecking protobuf version..."
+        cmd="PROTOBUF_VERSION=$(getPypiVersion protobuf)"
+        if $interactive ; then askContinueYn "$cmd"; else echo -e "${cyan}$cmd${reset}";fi
+        eval "$cmd"
+        [ -n "$PROTOBUF_VERSION" ] || { echo -e "${red}Cannot get protobuf version from PyPI${reset}" >&2; abort $LINENO; }
+
+        OLD_PROTOBUF_VERSION=$(getRequirementsVersion protobuf)
+        echo -e "\nprotobuf remote version: $PROTOBUF_VERSION\n"
+        echo -e "protobuf local version: $OLD_PROTOBUF_VERSION\n"
+
+        if [[ "$PROTOBUF_VERSION" != *".$PROTOC_VERSION" ]]; then
+            echo -e "${yellow}protobuf $PROTOBUF_VERSION on PyPI does not match protoc $PROTOC_VERSION. Pipfile, pyproject.toml and requirements.txt not updated.${reset}"
+        elif [ -z "$OLD_PROTOBUF_VERSION" ]; then
+            echo -e "${yellow}No protobuf version found in requirements.txt. Pipfile, pyproject.toml and requirements.txt not updated.${reset}"
+        elif [ "$OLD_PROTOBUF_VERSION" != "$PROTOBUF_VERSION" ]; then
+            echo "Upgrade protobuf from $OLD_PROTOBUF_VERSION to $PROTOBUF_VERSION"
+
+            updatePackageVersion protobuf "$PROTOBUF_VERSION"
+
+            cmd="perl -i -pe 's%(badge/protobuf-)[\d.]+%\${1}$PROTOBUF_VERSION%g' README.md"
+            if $interactive ; then askContinueYn "$cmd"; else echo -e "${cyan}$cmd${reset}";fi
+            eval "$cmd"
+        else
+            echo -e "\nprotobuf version has not changed."
         fi
 
         echo -e "\n\nChecking opencv-contrib-python version..."
